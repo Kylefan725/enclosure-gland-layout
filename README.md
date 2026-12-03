@@ -26,7 +26,7 @@ Attach your sketch and lists. You can start with this request.
 
 ## Sample output
 
-These example drawings show the equipment inside the box and the measured cable positions on the bottom plate.
+These drawings show where the equipment fits and how large each cable hole should be. The cable’s outside diameter determines which glands fit. The chosen gland specifies the hole to draw in the plate.
 
 [![Sample equipment backplate and bottom plate drawings. The switch has 14 mm of space to the closed door. The plate shows six entries and one position to leave solid.](docs/layout-overview.png)](skills/enclosure-gland-layout/references/example-drawings.pdf)
 

@@ -30,6 +30,9 @@ def entry_records(views, kits):
                 box=view.box, plate=view.name, entry=i["id"], slot=i["slot"], use=i["use"],
                 service=i["service"], cable_or_purpose=i["route"], kit=i["kit"], x_mm=x, y_mm=y,
                 jacket_min_mm=od_min, jacket_max_mm=od_max, thread=kit.get("thread"),
+                clamp_min_mm=(kit.get("clamp") or (None, None))[0], clamp_max_mm=(kit.get("clamp") or (None, None))[1],
+                hole_status=i["hole_status"], hole_nom_mm=i["hole"][0] if i["hole"] else None,
+                hole_nom_minus_plus_mm=bore_label(i["hole"]),
                 candidate_bore_nom_minus_plus_mm=bore_label(kit.get("bore")), cut_selection_ref=i["cut_ref"],
                 idle_seal=kit.get("seal") if i["use"] == "reserved" else None,
                 face_and_edge=view.face, plate_size_mm=" x ".join(f"{v:g}" for v in view.size) if view.size else "",
@@ -58,7 +61,8 @@ def part_records(views):
 
 def revision_rows(old, new):
     fields = ("slot", "x_mm", "y_mm", "face_and_edge", "plate_size_mm", "use", "kit",
-              "service", "cable_or_purpose", "candidate_bore_nom_minus_plus_mm", "cut_selection_ref")
+              "service", "cable_or_purpose", "candidate_bore_nom_minus_plus_mm", "cut_selection_ref",
+              "jacket_min_mm", "jacket_max_mm", "hole_status", "hole_nom_minus_plus_mm")
     def indexed(rows):
         return {(r["box"], r["plate"], r["entry"]):r for r in rows}
     before, after = indexed(old), indexed(new)

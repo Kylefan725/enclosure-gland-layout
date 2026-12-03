@@ -16,6 +16,15 @@
       "bore_mm": [16.1, 0.1, 0.1],
       "source": "Training fitting sketch S. Illustrative values."
     },
+    "Signal-large": {
+      "thread": "Metric M20",
+      "hardware_od_mm": 30,
+      "tool_od_mm": 38,
+      "clamp_mm": [8, 13],
+      "plate_range_mm": [1.5, 5],
+      "bore_mm": [20.1, 0.1, 0.1],
+      "source": "Training fitting sketch S2. Illustrative values."
+    },
     "LAN-sealed-kit": {
       "thread": "Metric M16",
       "hardware_od_mm": 24,
@@ -212,9 +221,8 @@
               "use": "cabled",
               "service": "Hybrid instrument",
               "route": "HS2 / combined supply and data",
-              "kit": "Signal-kit",
-              "od_mm": [6.8, 7.2],
-              "cut_ref": "Example detail C1",
+              "kit_options": ["Signal-kit", "Signal-large"],
+              "od_mm": [10.2, 10.6],
               "source": "Training cable list H2"
             },
             {

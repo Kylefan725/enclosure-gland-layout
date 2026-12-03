@@ -13,10 +13,11 @@ COLOURS = {
     "CENTRES": "#216359", "RESERVED": "#755080", "LABELS": "#172E42",
     "DATUM": "#32656C", "DEPTH": "#346977", "UNDRILLED": "#70695E",
     "DIMENSIONS": "#536B78", "MASTER_REF": "#50728A", "ORIGIN_NOTE": "#32656C",
+    "HOLE_SELECTED": "#216359", "HOLE_PROPOSED": "#986432",
 }
 DXF_COLOURS = dict(SHELL=8, OUTLINE=7, KEEPOUT=30, EQUIPMENT=4, CLEARANCE=8,
                    RAIL=140, CENTRES=3, RESERVED=6, LABELS=7, DATUM=5, DEPTH=4, UNDRILLED=8,
-                   DIMENSIONS=8, MASTER_REF=5, ORIGIN_NOTE=5)
+                   DIMENSIONS=8, MASTER_REF=5, ORIGIN_NOTE=5, HOLE_SELECTED=3, HOLE_PROPOSED=30)
 
 
 @dataclass
@@ -29,6 +30,7 @@ class Scene:
     lines: list = field(default_factory=list)
     texts: list = field(default_factory=list)
     centres: list = field(default_factory=list)
+    holes: list = field(default_factory=list)
 
     def text(self, layer, x, y, text, height=3, align="left"):
         self.texts.append((layer, x, y, text, height, align))
@@ -91,7 +93,14 @@ def make_scenes(view):
             layer = "RESERVED" if item["use"] == "reserved" else "CENTRES"
             scene.centres.append((layer, x, y, item["id"], item["slot"]))
             scene.lines.extend([(layer, (x-2, y, x+2, y)), (layer, (x, y-2, x, y+2))])
-            scene.text(layer, x+2.6, y+1.6, item["slot"], 3)
+            if item["hole"]:
+                nominal = item["hole"][0]
+                radius = nominal/2
+                profile_layer = "HOLE_" + item["hole_status"].upper()
+                scene.holes.append((profile_layer, x, y, radius, item["id"], item["slot"]))
+                scene.text(profile_layer, x, y+radius+1.4, f"{item['slot']} Ø{nominal:g}", 2.8, "center")
+            else:
+                scene.text(layer, x+2.6, y+1.6, f"{item['slot']} ?", 3)
         return [scene]
     for item in view.items:
         if item["rect"]:
@@ -148,6 +157,9 @@ def dxf_files(directory, job, scenes):
         for layer, x, y, eid, slot in scene.centres:
             point = msp.add_point((x,y), dxfattribs={"layer":layer})
             point.set_xdata("GLAND_LAYOUT", [(1000, scene.view.box), (1000, scene.view.name), (1000, eid), (1000, slot)])
+        for layer, x, y, radius, eid, slot in scene.holes:
+            circle = msp.add_circle((x,y), radius, dxfattribs={"layer":layer})
+            circle.set_xdata("GLAND_LAYOUT", [(1000, scene.view.box), (1000, scene.view.name), (1000, eid), (1000, slot)])
         y_top = scene.bounds[3]
         notes = [
             ("LABELS", 0, y_top+21, f"{job['project']} / {job['revision']} / {scene.view.box} / {scene.title}", 4, "left"),
@@ -155,7 +167,7 @@ def dxf_files(directory, job, scenes):
             ("LABELS", 0, y_top+10, view_direction(scene), 2.8, "left"),
         ]
         if scene.view.kind == "plate":
-            notes.append(("LABELS", 0, y_top+5, "Centre marks only. Use the slot register for the selected hole and tolerance.", 2.8, "left"))
+            notes.append(("LABELS", 0, y_top+5, "Nominal mounting holes in mm. See hole layer and register for status and tolerance. ? = pending.", 2.8, "left"))
         for layer, x, y, content, height, align in scene.texts+notes:
             entity = msp.add_text(content, dxfattribs={"layer":layer, "height":height})
             entity.set_placement((x,y), align=TextEntityAlignment[align.upper()])
@@ -180,13 +192,16 @@ def register_data(view, kits):
         data = []
         for i in view.items:
             x, y = i["xy"] or (None, None)
-            kit = kits.get(i["kit"], {})
-            bore = bore_label(kit.get("bore")) if i["cut_ref"] and kit.get("source") else ""
-            cut = (f"{bore} / {i['cut_ref']}" if bore else "Pending") if i["use"] != "undrilled" else "Leave intact"
-            data.append([i["slot"], i["id"], i["service"], i["route"], i["use"], pretty(x), pretty(y), i["kit"], cut])
+            cut = i["hole_status"]
+            if i["hole"]:
+                cut += " Ø" + bore_label(i["hole"])
+                if i["cut_ref"] and cut.startswith("Selected"):
+                    cut += " / " + i["cut_ref"]
+            size = "–".join(map(pretty, i["od"])) if i["od"] else ""
+            data.append([i["slot"], i["id"], i["service"], i["route"], i["use"], pretty(x), pretty(y), size, i["kit"], cut])
         return (f"{view.name} | Entry register",
-                ["Slot","Entry","Service","Cable / purpose","Use","X","Y","Kit","Bore / selection ref."],
-                [.065,.09,.13,.19,.10,.05,.05,.145,.18], data)
+                ["Slot","Entry","Service","Cable / purpose","Use","X","Y","Cable OD","Kit","Mounting hole / ref."],
+                [.055,.075,.12,.145,.08,.05,.05,.085,.13,.21], data)
     data = []
     for item in view.items:
         rect, stack, clear = item["placement"], item["stack"], item["clear_depth"]
@@ -367,6 +382,12 @@ def pdf_file(directory, job, views, kits, scenes_by_view, font_path=None):
                     doc.setDash()
                 for layer, (x,y,u,v) in scene.lines:
                     line(ox+x*scale, oy+y*scale, ox+u*scale, oy+v*scale, COLOURS[layer])
+                for layer, x, y, radius, eid, slot in scene.holes:
+                    doc.setStrokeColor(HexColor(COLOURS[layer]))
+                    doc.setLineWidth(.3*mm)
+                    doc.setDash([3,2] if layer == "HOLE_PROPOSED" else [])
+                    doc.circle((ox+x*scale)*mm, (oy+y*scale)*mm, radius*scale*mm, stroke=1, fill=0)
+                doc.setDash()
                 for layer, x, y, content, txt_h, align in scene.texts:
                     text_y = oy+min(y*scale,-5) if layer == "ORIGIN_NOTE" else oy+y*scale
                     label(ox+x*scale, text_y, content, max(6.5, txt_h*scale*mm), COLOURS[layer], align=align)
@@ -374,7 +395,9 @@ def pdf_file(directory, job, views, kits, scenes_by_view, font_path=None):
                     printed_register = table(view, *reg, on_sheet=oy+y0*scale-9)
                 scale_note = f"Scale 1:{denom}   |   paper {width:g} x {height:g} mm"
                 if view.kind == "plate":
-                    scale_note += "   |   centre marks only" if denom == 1 else "   |   REDUCED: use a larger sheet for direct set-out"
+                    scale_note += "   |   Solid circle = selected. Dashed = proposed. ? = pending."
+                    if denom != 1:
+                        scale_note += "   |   REDUCED: use a larger sheet for direct set-out"
             else:
                 label(18, bottom+20, "Outline pending. See the register for available items.", 12)
                 scale_note = "Schematic / no physical scale"

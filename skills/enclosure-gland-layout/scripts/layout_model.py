@@ -260,6 +260,33 @@ def to_rect(point, rect):
     return math.hypot(max(u-x, x-u-w, 0), max(v-y, y-v-h, 0))
 
 
+def covers(limits, required):
+    return bool(limits and required and limits[0]-EPS <= required[0] and required[1] <= limits[1]+EPS)
+
+
+def sizing_kit(entry, kits, od, thickness, view):
+    key = entry.get("kit")
+    options = entry.get("kit_options", [])
+    if not isinstance(options, list) or any(not isinstance(k, str) or k not in kits for k in options):
+        raise ValueError(f"{entry['id']}: kit_options must list known fitting keys")
+    if key or entry["use"] == "undrilled":
+        return key
+    if not options:
+        matches = [name for name, kit in kits.items() if covers(kit["clamp"], od)]
+        if matches:
+            view.pending(entry["id"], "OD range matches " + ", ".join(matches) +
+                         ". Identify the service-compatible kit options for sizing.")
+        return None
+    if od and thickness:
+        for key in options:
+            kit = kits[key]
+            if (covers(kit["clamp"], od) and covers(kit["plate"], (thickness, thickness))
+                    and kit["source"] and kit["bore"] and (entry["use"] != "reserved" or kit["seal"])):
+                return key
+    view.pending(entry["id"], "No documented option could be matched to the cable OD and plate. Confirm fitting data.")
+    return None
+
+
 def fit_entry(view, item, kit, thickness):
     eid = item["id"]
     if not kit:
@@ -269,20 +296,28 @@ def fit_entry(view, item, kit, thickness):
         view.pending(eid, "Fitting data source is missing.")
     if item["use"] == "reserved" and not kit["seal"]:
         view.pending(eid, "Identify the rated closure for this drilled reserve.")
-    if item["use"] == "cabled":
-        if not item["route"]:
-            view.pending(eid, "Physical cable or sheath reference is missing.")
+    if item["use"] == "cabled" and not item["route"]:
+        view.pending(eid, "Physical cable or sheath reference is missing.")
+    needs_clamp = item["use"] == "cabled" or item["od"] is not None
+    if needs_clamp:
         if not item["od"] or not kit["clamp"]:
             view.pending(eid, "Delivered jacket or selected sealing range is unknown.")
-        elif item["od"][0] < kit["clamp"][0]-EPS or item["od"][1] > kit["clamp"][1]+EPS:
+        elif not covers(kit["clamp"], item["od"]):
             view.clash(eid, "Cable OD range extends outside the selected gland's clamp range.")
     if thickness and kit["plate"]:
         if not kit["plate"][0]-EPS <= thickness <= kit["plate"][1]+EPS:
             view.clash(eid, "Plate thickness falls outside the selected fitting grip range.")
     elif not kit["plate"]:
         view.pending(eid, "Fit to plate thickness needs the supplier's grip range.")
-    if not kit["bore"] or not item["cut_ref"]:
-        view.pending(eid, "Final panel opening or project selection reference is pending. Set out the centre only.")
+    grip_ok = thickness is not None and covers(kit["plate"], (thickness, thickness))
+    if (grip_ok and kit["source"] and kit["bore"] and (not needs_clamp or covers(kit["clamp"], item["od"]))
+            and (item["use"] != "reserved" or kit["seal"])):
+        item["hole"] = kit["bore"]
+        item["hole_status"] = "Selected" if item["cut_ref"] and item["explicit_kit"] else "Proposed"
+    if item["hole_status"] == "Pending":
+        view.pending(eid, "Set out the centre only until a compatible, documented mounting hole is established.")
+    elif item["hole_status"] == "Proposed":
+        view.pending(eid, "Check the proposed gland and record the job's fitting selection before cutting.")
     if not kit["hardware"] or not kit["tool"]:
         view.pending(eid, "Hardware or tool envelope is missing. Available space is only partly checked.")
 
@@ -320,14 +355,19 @@ def plate_view(box, plate, patterns, kits, entry_ids):
             if slot not in slots:
                 raise ValueError(f"{eid}: unknown slot {slot!r} on {pattern}")
             unique(assigned, slot, f"{view.box}/{view.name} slot")
-        kit_id = entry.get("kit")
+        jacket = entry.get("od_mm")
+        if isinstance(jacket, (int, float)):
+            jacket = [jacket, jacket]
+        od = interval(jacket, eid)
+        kit_id = sizing_kit(entry, kits, od, thickness, view)
         if kit_id and kit_id not in kits:
             raise ValueError(f"{eid}: unknown fitting key {kit_id!r}")
         cut_ref = entry.get("cut_ref") or ""
         if use == "undrilled" and cut_ref:
             raise ValueError(f"{eid}: undrilled metal cannot carry a cut selection")
         item = dict(id=eid, slot=slot, xy=slots.get(slot), use=use, service=identifier(entry.get("service"), eid),
-                    route=entry.get("route", ""), kit=kit_id, od=interval(entry.get("od_mm"), eid), cut_ref=cut_ref,
+                    route=entry.get("route", ""), kit=kit_id, od=od, cut_ref=cut_ref,
+                    explicit_kit=bool(entry.get("kit")), hole=None, hole_status="Leave intact" if use == "undrilled" else "Pending",
                     source=entry.get("source", ""), hardware=None, tool=None)
         view.items.append(item)
         if use == "undrilled":
@@ -338,8 +378,8 @@ def plate_view(box, plate, patterns, kits, entry_ids):
         fit_entry(view, item, kit, thickness)
         if kit:
             item["hardware"], item["tool"] = kit["hardware"], kit["tool"]
-            if kit["bore"] and item["hardware"]:
-                item["hardware"] = max(item["hardware"], kit["bore"][0]+kit["bore"][2])
+            if item["hole"]:
+                item["hardware"] = max(item["hardware"] or 0, item["hole"][0]+item["hole"][2])
         pt = item["xy"]
         if pt is None:
             view.pending(eid, "Centre has not been located on the physical plate.")
