@@ -1,0 +1,4 @@
+interface:
+  display_name: "Enclosure and Gland Layout"
+  short_description: "Draw enclosure interiors and gland plate templates"
+  default_prompt: "Use $enclosure-gland-layout to turn my enclosure drawing, equipment list and cable routes into a box layout and gland plate schedule."

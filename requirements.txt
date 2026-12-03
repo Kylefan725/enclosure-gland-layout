@@ -1,0 +1,3 @@
+# Optional drawing exports. The model checks and CSV outputs use the Python standard library.
+reportlab>=4,<5
+ezdxf>=1.4,<2

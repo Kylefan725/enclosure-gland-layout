@@ -1,0 +1,244 @@
+{
+  "project": "Training example | Field enclosures",
+  "revision": "P01 | Illustrative dimensions",
+  "paper_mm": [420, 297],
+  "fittings": {
+    "FO-pending": {
+      "hardware_od_mm": 28,
+      "source": "Training sketch F. Envelope estimate only."
+    },
+    "Signal-kit": {
+      "thread": "Metric M16",
+      "hardware_od_mm": 24,
+      "tool_od_mm": 32,
+      "clamp_mm": [5, 10],
+      "plate_range_mm": [1.5, 4],
+      "bore_mm": [16.1, 0.1, 0.1],
+      "source": "Training fitting sketch S. Illustrative values."
+    },
+    "LAN-sealed-kit": {
+      "thread": "Metric M16",
+      "hardware_od_mm": 24,
+      "tool_od_mm": 32,
+      "clamp_mm": [5, 10],
+      "plate_range_mm": [1.5, 4],
+      "bore_mm": [16.1, 0.1, 0.1],
+      "idle_seal": "Matched closed insert in training kit L.",
+      "source": "Training fitting sketch L. Illustrative values."
+    },
+    "Supply-kit": {
+      "thread": "Metric M20",
+      "hardware_od_mm": 30,
+      "tool_od_mm": 38,
+      "clamp_mm": [8, 13],
+      "plate_range_mm": [1.5, 5],
+      "bore_mm": [20.1, 0.1, 0.1],
+      "source": "Training fitting sketch P. Illustrative values."
+    }
+  },
+  "patterns": {
+    "BOTTOM-A": {
+      "size_mm": [242, 94],
+      "face": "OUTSIDE face up. Door edge at the bottom. Datum at viewed lower-left. X right, Y toward rear.",
+      "bottom_edge_label": "DOOR EDGE",
+      "thickness_mm": 2,
+      "edge_gap_mm": 3,
+      "part_gap_mm": 3,
+      "keepouts": [
+        {
+          "id": "Fold",
+          "rect_mm": [0, 0, 8, 94]
+        },
+        {
+          "id": "Fixing",
+          "rect_mm": [223, 73, 13, 13]
+        }
+      ],
+      "slots": {
+        "F1": [29, 66],
+        "F2": [70, 66],
+        "H1": [117, 66],
+        "V1": [165, 66],
+        "LAN": [72, 26],
+        "AC": [209, 27],
+        "U1": [122, 25]
+      }
+    }
+  },
+  "boxes": [
+    {
+      "id": "North/FB-01",
+      "shell_hwd_mm": [360, 460, 195],
+      "panel": {
+        "size_mm": [395, 295],
+        "offset_mm": [32, 32],
+        "clear_depth_mm": 142,
+        "keepouts": [
+          {
+            "id": "Left duct",
+            "rect_mm": [0, 0, 22, 295]
+          },
+          {
+            "id": "Lower duct",
+            "rect_mm": [22, 0, 373, 22]
+          },
+          {
+            "id": "Door latch",
+            "rect_mm": [367, 200, 28, 90]
+          }
+        ],
+        "rails": [
+          {
+            "id": "DIN-1",
+            "rect_mm": [35, 169, 322, 35]
+          }
+        ],
+        "parts": [
+          {
+            "id": "PS1",
+            "label": "Supply module",
+            "rect_mm": [44, 154, 66, 85],
+            "clear_lbrt_mm": [7, 9, 8, 10],
+            "stack_mm": [14, 72, 25],
+            "source": "Training equipment sheet / orientation S"
+          },
+          {
+            "id": "SW1",
+            "label": "Industrial switch with front plugs",
+            "rect_mm": [148, 134, 100, 108],
+            "clear_lbrt_mm": [8, 10, 10, 12],
+            "stack_mm": [17, 83, 28],
+            "source": "Training equipment sheet / orientation A"
+          },
+          {
+            "id": "TB1",
+            "label": "Field termination group",
+            "rect_mm": [282, 150, 60, 55],
+            "clear_lbrt_mm": [6, 10, 10, 8],
+            "stack_mm": [17, 30, 14],
+            "source": "Training equipment sheet / terminal footprint"
+          }
+        ]
+      },
+      "plates": [
+        {
+          "id": "Bottom",
+          "pattern": "BOTTOM-A",
+          "entries": [
+            {
+              "id": "E01",
+              "slot": "F1",
+              "use": "cabled",
+              "service": "Fibre",
+              "route": "Ring west jacket",
+              "kit": "FO-pending",
+              "source": "Training route diagram R1"
+            },
+            {
+              "id": "E02",
+              "slot": "F2",
+              "use": "cabled",
+              "service": "Fibre",
+              "route": "Ring east jacket",
+              "kit": "FO-pending",
+              "source": "Training route diagram R1"
+            },
+            {
+              "id": "E03",
+              "slot": "H1",
+              "use": "cabled",
+              "service": "12 V + RS-485",
+              "route": "One hybrid jacket to sensor LS1",
+              "kit": "Signal-kit",
+              "od_mm": [6.8, 7.2],
+              "cut_ref": "Example detail C1",
+              "source": "Training cable list H1"
+            },
+            {
+              "id": "E04",
+              "slot": "V1",
+              "use": "cabled",
+              "service": "Camera PoE",
+              "route": "One Cat6A jacket. Terminate RJ45 after entry.",
+              "kit": "Signal-kit",
+              "od_mm": [7.1, 7.6],
+              "cut_ref": "Example detail C1",
+              "source": "Training cable list V1"
+            },
+            {
+              "id": "E05",
+              "slot": "LAN",
+              "use": "reserved",
+              "service": "Redundant LAN",
+              "route": "Closed provision for backup copper",
+              "kit": "LAN-sealed-kit",
+              "cut_ref": "Example detail C2",
+              "source": "Training brief / drilled and sealed spare"
+            },
+            {
+              "id": "E06",
+              "slot": "AC",
+              "use": "cabled",
+              "service": "Incoming AC",
+              "route": "P1 / incoming supply",
+              "kit": "Supply-kit",
+              "od_mm": [10.1, 10.8],
+              "cut_ref": "Example detail C3",
+              "source": "Training cable list P1"
+            },
+            {
+              "id": "Future-1",
+              "slot": "U1",
+              "use": "undrilled",
+              "service": "Future channel",
+              "route": "Intact metal. No fitting.",
+              "source": "Training brief / future mark"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "South/FB-01",
+      "shell_hwd_mm": [360, 460, 195],
+      "plates": [
+        {
+          "id": "Bottom",
+          "pattern": "BOTTOM-A",
+          "entries": [
+            {
+              "id": "E01",
+              "slot": "H1",
+              "use": "cabled",
+              "service": "Hybrid instrument",
+              "route": "HS2 / combined supply and data",
+              "kit": "Signal-kit",
+              "od_mm": [6.8, 7.2],
+              "cut_ref": "Example detail C1",
+              "source": "Training cable list H2"
+            },
+            {
+              "id": "E02",
+              "slot": "AC",
+              "use": "cabled",
+              "service": "Incoming AC",
+              "route": "P2 / incoming supply",
+              "kit": "Supply-kit",
+              "od_mm": [10.1, 10.8],
+              "cut_ref": "Example detail C3",
+              "source": "Training cable list P2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "order": {
+    "spare_fraction": 0.1,
+    "stock": {
+      "Signal-kit": 1,
+      "LAN-sealed-kit": 0,
+      "Supply-kit": 0
+    }
+  }
+}
