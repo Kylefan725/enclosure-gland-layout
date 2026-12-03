@@ -9,7 +9,7 @@ Deliver the views and schedules the user needs for the stated project and stage.
 
 ## First use
 
-Read the user's drawings, photographs, schedules and written decisions first. Identify the units, revision, boxes covered, and whether the user needs an internal arrangement, an entry plate, or both. Ask one short question covering the missing information that would change the layout. Accept a marked sketch, supplier PDF, photo with dimensions, or pasted list. Codex can transcribe these into the drawing model.
+Read the user's drawings, photographs, schedules and written decisions first. Identify the units, revision, boxes covered, and whether the user needs an internal arrangement, an entry plate, or both. Ask one short question covering the missing information that would change the layout. Accept a marked sketch, supplier PDF, photo with dimensions, or pasted list. Transcribe the supplied dimensions and labels into the drawing model.
 
 For a new job, offer the [fillable first-use brief](assets/first-use-brief.md). Start with the box and plate sizes, equipment per box and cables crossing each box wall. Ask explicitly about standby LAN, other reserved openings and existing holes. Record whether each is cabled, drilled and sealed, or kept as unpierced metal. Use the previous issue and ask only for the changes on a revision. The [illustrated sample](references/example-drawings.pdf) shows the first layout, depth check, individual plates and shared pattern with fictional data.
 

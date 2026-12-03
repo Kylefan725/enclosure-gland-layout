@@ -1,6 +1,6 @@
 # Drawing helper
 
-The helper plots the coordinates proposed by Codex or supplied by the designer. It handles axis-aligned rectangular equipment, rectangular keep-outs and circular entry envelopes. For shaped plates, rectangular connectors, split transit frames or folded views, use the manufacturer's outline in an appropriate CAD tool. Retain the physical-entry IDs and the same datum in the register.
+The helper plots the coordinates you supply or your agent proposes. It handles axis-aligned rectangular equipment, rectangular keep-outs and circular entry envelopes. For shaped plates, rectangular connectors, split transit frames or folded views, use the manufacturer's outline in an appropriate CAD tool. Retain the physical-entry IDs and the same datum in the register.
 
 ## Run it
 

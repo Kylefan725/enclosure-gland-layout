@@ -1,6 +1,6 @@
 # Enclosure and gland plate brief · 機箱及格蘭底板資料表
 
-Copy this form, attach the files you already have, or answer in chat. A marked hand sketch or supplier PDF is enough to start. On photos, mark the door edge and write the measured dimensions. Use the dimensioned drawing or site measurements for the final set-out. Add one equipment row per type and one cable row per distinct route or reserve. Codex can repeat rows for identical boxes.
+Copy this form, attach the files you already have, or answer in chat. A marked hand sketch or supplier PDF is enough to start. On photos, mark the door edge and write the measured dimensions. Use the dimensioned drawing or site measurements for the final set-out. Add one equipment row per type and one cable row per distinct route or reserve. Identify any boxes that share the same arrangement.
 
 可直接在對話內填寫，或附上手繪尺寸圖、供應商 PDF 或現場照片。請在照片標明機門邊及實際尺寸，最終定位以尺寸圖或現場量度為準。每款器材填一行，每條實體電纜或獨立預留孔填一行。相同機箱可共用資料。
 
@@ -39,6 +39,6 @@ Mark **shared jackets**, both ends of inter-box runs, ring fibres, separate upli
 | Installation conditions · 現場條件 | Required enclosure/ingress rating, environment, fixing/earth/bonding, power/data separation and any project-defined edge, spacing or service rules.<br>機箱防護等級、使用環境、固定及接地要求、電源與訊號分隔、項目指定板邊距及孔間距。 |
 | Revision / first-off · 改版及首件 | Previous issue, centres already cut, fixed slots, approved part/detail references, and the proposed first-off box. If a purchase list is required, give spare policy and usable stock by kit.<br>上版圖、已開孔位、須保留的孔中心、核准器材及詳圖依據，以及首件箱號。如需採購表，提供後備比例及各款可用庫存。 |
 
-**Software for the team.** Review with a PDF viewer. Use a DXF editor for CAD edits or a spreadsheet application for the CSV register. For a paper set-out, print at 100% on the stated sheet and check both scale bars with a ruler. The person providing the brief can leave coordinates for Codex to propose.
+Review with a PDF viewer. Use a DXF editor for CAD edits or a spreadsheet application for the CSV register. For a paper set-out, print at 100% on the stated sheet and check both scale bars with a ruler. Your agent can propose hole coordinates from the supplied information.
 
-團隊可用 PDF 閱讀器看圖，用 DXF 編輯器改圖，或用試算表開啟 CSV 明細。工場定位圖須按指定紙張以 100% 原大列印，再用尺核對橫直兩組校尺。孔位座標可由 Codex 根據上述資料提出。
+團隊可用 PDF 閱讀器看圖，用 DXF 編輯器改圖，或用試算表開啟 CSV 明細。工場定位圖須按指定紙張以 100% 原大列印，再用尺核對橫直兩組校尺。可請你使用的 AI 助手根據上述資料提出孔位座標。
