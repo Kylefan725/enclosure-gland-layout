@@ -8,13 +8,19 @@ A Codex skill for drawing an equipment backplate, checking clearance to the clos
 
 ## Use it in Codex
 
-Install the skill directly from GitHub with a version of the GitHub CLI that supports `gh skill`.
+With Node.js and npm, run this inside your project to install into `.agents/skills/`.
+
+```sh
+npx skills@latest add Kylefan725/enclosure-gland-layout --skill enclosure-gland-layout --agent codex --copy -y
+```
+
+With GitHub CLI, this installs the skill for your user account.
 
 ```sh
 gh skill install Kylefan725/enclosure-gland-layout enclosure-gland-layout --agent codex --scope user
 ```
 
-For a project installation, use `--scope project` inside that project's Git checkout. You can also copy the complete [skill folder](skills/enclosure-gland-layout) into `.agents/skills/` in your project. Open a new Codex session to use it.
+For a project installation with GitHub CLI, use `--scope project` inside that project's Git checkout. You can also copy the complete [skill folder](skills/enclosure-gland-layout) into `.agents/skills/` in your project. Open a new Codex session to use it.
 
 Attach a dimensioned sketch or supplier drawing, an equipment list and the cables entering each box. For a first layout, include the box dimensions, door side, gland plate dimensions and a physical reference edge. Identify shared cable jackets, sealed spare openings and positions where the metal should stay intact.
 
