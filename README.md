@@ -2,7 +2,7 @@
 
 **Show your box. Get a drawing of what fits inside and where the cables go.**
 
-[Install](#install) · [See the example drawings](skills/enclosure-gland-layout/references/example-drawings.pdf) · [Fill in the box details (English and 繁體中文)](skills/enclosure-gland-layout/assets/first-use-brief.md)
+[Install](#install) · [Sample output](#sample-output) · [Fill in the box details (English and 繁體中文)](skills/enclosure-gland-layout/assets/first-use-brief.md)
 
 [![Show us your box. Send its measurements, a parts list, and a cable list.](docs/picture-guide/box-and-lists.png)](skills/enclosure-gland-layout/assets/first-use-brief.md)
 
@@ -22,7 +22,15 @@ Attach your sketch and lists. You can start with this request.
 
 > Use the enclosure-gland-layout skill to show what fits in my box and where the cables should go.
 
-[See what to measure](skills/enclosure-gland-layout/assets/first-use-brief.md) · [Open the full-size example](skills/enclosure-gland-layout/references/example-drawings.pdf)
+[See what to measure](skills/enclosure-gland-layout/assets/first-use-brief.md)
+
+## Sample output
+
+These example drawings show the equipment inside the box and the measured cable positions on the bottom plate.
+
+[![Sample equipment backplate and bottom plate drawings. The switch has 14 mm of space to the closed door. The plate shows six entries and one position to leave solid.](docs/layout-overview.png)](skills/enclosure-gland-layout/references/example-drawings.pdf)
+
+[Open the full sample PDF](skills/enclosure-gland-layout/references/example-drawings.pdf) · [Zoom in on the plate and its cable list](docs/gland-plate-preview.png)
 
 <details>
 <summary>Other install options and editable files</summary>
