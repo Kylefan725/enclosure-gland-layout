@@ -1,56 +1,62 @@
 # Enclosure and gland layout
 
-**Show your box. Get a drawing of what fits inside and where the cables go.**
+Plan where the parts go inside an electrical box and where each cable comes in.
 
-[Install](#install) · [Sample output](#sample-output) · [Fill in the box details (English and 繁體中文)](skills/enclosure-gland-layout/assets/first-use-brief.md)
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/picture-guide/box-and-lists-small.png">
+  <img src="docs/picture-guide/box-and-lists.png" alt="Illustration of an open control box and its removable cable plate. Start with a measured sketch, a parts list, and a cable list.">
+</picture>
 
-[![Show us your box. Send its measurements, a parts list, and a cable list.](docs/picture-guide/box-and-lists.png)](skills/enclosure-gland-layout/assets/first-use-brief.md)
-
-[![See what fits inside. The example leaves 14 mm between the plugged-in switch and the closed door.](docs/picture-guide/equipment-fit.png)](skills/enclosure-gland-layout/references/example-drawings.pdf)
-
-[![See where the cables go. The example shows power, network and sensor cable positions, a sealed spare, and a spot to leave solid.](docs/picture-guide/cable-holes.png)](skills/enclosure-gland-layout/references/example-drawings.pdf)
+[Install the skill](#install) · [See sample output](#sample-output) · [First-use form in English and 繁體中文](skills/enclosure-gland-layout/assets/first-use-brief.md)
 
 ## Install
 
-Works with Claude Code, Codex, Cursor, GitHub Copilot, and Gemini CLI. Run this from your project folder to choose your agent.
+Run this in your project folder and choose your agent. It works with Claude Code, Codex, Cursor, GitHub Copilot, and Gemini CLI.
 
 ```sh
 npx skills@latest add Kylefan725/enclosure-gland-layout --skill enclosure-gland-layout
 ```
 
-Attach your sketch and lists. You can start with this request.
+Attach your sketch and lists, then try this request.
 
-> Use the enclosure-gland-layout skill to show what fits in my box and where the cables should go.
+> Use the enclosure-gland-layout skill to show where my parts fit and where the cables go.
 
-[See what to measure](skills/enclosure-gland-layout/assets/first-use-brief.md)
+## What the skill checks
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/picture-guide/equipment-fit-small.png">
+  <img src="docs/picture-guide/equipment-fit.png" alt="Side view of a switch. Its mount, body and plug need 128 mm. The closed door leaves 14 mm to spare.">
+</picture>
+
+A **gland** is the fitting that grips a cable where it enters the box. Once you know the cable’s outside diameter, you can pick a gland and use its specified hole size.
+
+<picture>
+  <source media="(max-width: 600px)" srcset="docs/picture-guide/cable-holes-small.png">
+  <img src="docs/picture-guide/cable-holes.png" alt="An example 7.1–7.6 mm cable fits a gland with a 5–10 mm sealing range. The example gland needs a 16.1 mm hole in the plate.">
+</picture>
 
 ## Sample output
 
-These drawings show where the equipment fits and how large each cable hole should be. The cable’s outside diameter determines which glands fit. The chosen gland specifies the hole to draw in the plate.
+Click a drawing to open the actual PDF.
 
-[![Sample equipment backplate and bottom plate drawings. The switch has 14 mm of space to the closed door. The plate shows six entries and one position to leave solid.](docs/layout-overview.png)](skills/enclosure-gland-layout/references/example-drawings.pdf)
+<a id="for-the-workshop"></a>
 
-[Open the basic layout PDF](skills/enclosure-gland-layout/references/example-drawings.pdf) · [Zoom in on the plate and its cable list](docs/gland-plate-preview.png)
-
-### For the workshop
-
-Ask for a **workshop pack** when the crew needs to build several boxes. The example shows all 16 holes and their cable list on one full-size A3 sheet. It also compares two box sizes and shows what to check on the first plate before drilling the rest.
-
-[![Workshop example with 16 labelled openings and the matching cable list on the same A3 sheet](docs/workshop-plate.png)](skills/enclosure-gland-layout/references/workshop-drawings.pdf)
-
-[Open the workshop PDF](skills/enclosure-gland-layout/references/workshop-drawings.pdf) · [Use the example inputs](skills/enclosure-gland-layout/assets/workshop-example.json)
+| [Basic layout](skills/enclosure-gland-layout/references/example-drawings.pdf) | [Workshop pack](skills/enclosure-gland-layout/references/workshop-drawings.pdf) |
+| --- | --- |
+| [![Basic output showing a measured plate, its holes and the cable list.](docs/layout-overview.png)](skills/enclosure-gland-layout/references/example-drawings.pdf) | [![Workshop output showing all 16 cable-entry positions and their matching cable list on one full-size A3 sheet.](docs/workshop-overview.png)](skills/enclosure-gland-layout/references/workshop-drawings.pdf) |
+| Check where the parts and cables fit. | Compare box sizes and check the first plate before drilling the rest. |
 
 <details>
 <summary>Other install options and editable files</summary>
 
-Use `--agent` to pick an agent by name. The IDs are `claude-code`, `codex`, `cursor`, `github-copilot`, and `gemini-cli`. [Installer options](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
+For a scripted install, add `--agent` and one of `claude-code`, `codex`, `cursor`, `github-copilot`, or `gemini-cli`. [Installer options](https://github.com/vercel-labs/skills/blob/main/docs/commands.md)
 
-For GitHub CLI installation, use the command below with your agent ID.
+With GitHub CLI, substitute your agent ID in this command.
 
 ```sh
 gh skill install Kylefan725/enclosure-gland-layout enclosure-gland-layout --agent codex --scope user
 ```
 
-The drawing helper can export editable DXFs and CSV lists alongside the PDF. [Run the example and export files](skills/enclosure-gland-layout/references/drawing-helper.md) · [Read the skill instructions](skills/enclosure-gland-layout/SKILL.md)
+You can edit the DXF drawings in CAD and open the CSV lists in a spreadsheet. [Drawing helper and example inputs](skills/enclosure-gland-layout/references/drawing-helper.md) · [Skill instructions](skills/enclosure-gland-layout/SKILL.md)
 
 </details>
