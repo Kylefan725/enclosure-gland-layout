@@ -141,12 +141,12 @@ def build(args):
             write_csv(stage/"purchase.csv", order, ["kit","positions","spares","gross","verified_stock","net_to_order"])
         if args.previous:
             write_csv(stage/"changes.csv", changes, ["box","plate","entry","change","field","previous","current"])
-        if args.pdf or args.dxf:
+        if args.pdf or args.workshop or args.dxf:
             from layout_drawing import dxf_files, make_scenes, pdf_file
             render_views = views + masters
             scenes = [make_scenes(view) for view in render_views]
-            if args.pdf:
-                pdf_file(stage, job, render_views, kits, scenes, args.font)
+            if args.pdf or args.workshop:
+                pdf_file(stage, job, render_views, kits, scenes, args.font, workshop=args.workshop)
             if args.dxf:
                 cad = stage / "dxf"
                 cad.mkdir()
@@ -166,11 +166,12 @@ def main():
     parser.add_argument("job", type=Path, help="Job model JSON in mm.")
     parser.add_argument("--out", type=Path, help="Output ZIP. Omit to print the geometry checks.")
     parser.add_argument("--pdf", action="store_true", help="Include drawings and registers as a PDF.")
+    parser.add_argument("--workshop", action="store_true", help="Include a workshop PDF with a linked index, first-off checks and detailed box sheets.")
     parser.add_argument("--dxf", action="store_true", help="Include one editable millimetre DXF per view.")
     parser.add_argument("--font", type=Path, help="Embeddable TrueType font for PDF labels, including CJK.")
     parser.add_argument("--previous", type=Path, help="Previous job JSON for an entry-by-entry comparison.")
     args = parser.parse_args()
-    if (args.pdf or args.dxf) and not args.out:
+    if (args.pdf or args.workshop or args.dxf) and not args.out:
         parser.error("Provide --out for PDF or DXF export.")
     try:
         return build(args)

@@ -1,0 +1,724 @@
+{
+  "project": "Training workshop / Field monitoring",
+  "revision": "W01 / Illustrative layouts",
+  "paper_mm": [
+    420,
+    297
+  ],
+  "fittings": {
+    "FO-pending": {
+      "hardware_od_mm": 28,
+      "source": "Training sketch F. Envelope estimate only."
+    },
+    "Signal-kit": {
+      "thread": "Metric M16",
+      "hardware_od_mm": 24,
+      "tool_od_mm": 32,
+      "clamp_mm": [
+        5,
+        10
+      ],
+      "plate_range_mm": [
+        1.5,
+        4
+      ],
+      "bore_mm": [
+        16.1,
+        0.1,
+        0.1
+      ],
+      "source": "Training fitting sketch S. Illustrative values."
+    },
+    "Signal-large": {
+      "thread": "Metric M20",
+      "hardware_od_mm": 30,
+      "tool_od_mm": 38,
+      "clamp_mm": [
+        8,
+        13
+      ],
+      "plate_range_mm": [
+        1.5,
+        5
+      ],
+      "bore_mm": [
+        20.1,
+        0.1,
+        0.1
+      ],
+      "source": "Training fitting sketch S2. Illustrative values."
+    },
+    "LAN-sealed-kit": {
+      "thread": "Metric M16",
+      "hardware_od_mm": 24,
+      "tool_od_mm": 32,
+      "clamp_mm": [
+        5,
+        10
+      ],
+      "plate_range_mm": [
+        1.5,
+        4
+      ],
+      "bore_mm": [
+        16.1,
+        0.1,
+        0.1
+      ],
+      "idle_seal": "Matched closed insert in training kit L.",
+      "source": "Training fitting sketch L. Illustrative values."
+    },
+    "Supply-kit": {
+      "thread": "Metric M20",
+      "hardware_od_mm": 30,
+      "tool_od_mm": 38,
+      "clamp_mm": [
+        8,
+        13
+      ],
+      "plate_range_mm": [
+        1.5,
+        5
+      ],
+      "bore_mm": [
+        20.1,
+        0.1,
+        0.1
+      ],
+      "source": "Training fitting sketch P. Illustrative values."
+    }
+  },
+  "patterns": {
+    "PLATE-W": {
+      "size_mm": [
+        278,
+        104
+      ],
+      "face": "Outside face up. Door edge nearest. Origin at the viewed left-front corner.",
+      "bottom_edge_label": "DOOR EDGE",
+      "thickness_mm": 2,
+      "edge_gap_mm": 2,
+      "part_gap_mm": 2,
+      "keepouts": [
+        {
+          "id": "fold",
+          "rect_mm": [
+            0,
+            0,
+            5,
+            104
+          ]
+        }
+      ],
+      "slots": {
+        "F-A": [
+          22,
+          76
+        ],
+        "F-B": [
+          55,
+          76
+        ],
+        "H1": [
+          88,
+          76
+        ],
+        "H2": [
+          121,
+          76
+        ],
+        "H3": [
+          154,
+          76
+        ],
+        "H4": [
+          187,
+          76
+        ],
+        "H5": [
+          220,
+          76
+        ],
+        "V1": [
+          253,
+          76
+        ],
+        "S1": [
+          22,
+          28
+        ],
+        "S2": [
+          55,
+          28
+        ],
+        "S3": [
+          88,
+          28
+        ],
+        "S4": [
+          121,
+          28
+        ],
+        "V2": [
+          154,
+          28
+        ],
+        "H6": [
+          187,
+          28
+        ],
+        "LAN": [
+          220,
+          28
+        ],
+        "AC": [
+          253,
+          28
+        ]
+      }
+    }
+  },
+  "boxes": [
+    {
+      "id": "North/FB-01",
+      "shell_hwd_mm": [
+        360,
+        460,
+        195
+      ],
+      "panel": {
+        "size_mm": [
+          395,
+          295
+        ],
+        "offset_mm": [
+          32,
+          32
+        ],
+        "clear_depth_mm": 142,
+        "keepouts": [
+          {
+            "id": "Left duct",
+            "rect_mm": [
+              0,
+              0,
+              22,
+              295
+            ]
+          },
+          {
+            "id": "Lower duct",
+            "rect_mm": [
+              22,
+              0,
+              373,
+              22
+            ]
+          },
+          {
+            "id": "Door latch",
+            "rect_mm": [
+              367,
+              200,
+              28,
+              90
+            ]
+          }
+        ],
+        "rails": [
+          {
+            "id": "DIN-1",
+            "rect_mm": [
+              35,
+              169,
+              322,
+              35
+            ]
+          }
+        ],
+        "parts": [
+          {
+            "id": "PS1",
+            "label": "Supply module",
+            "rect_mm": [
+              44,
+              154,
+              66,
+              85
+            ],
+            "clear_lbrt_mm": [
+              7,
+              9,
+              8,
+              10
+            ],
+            "stack_mm": [
+              14,
+              72,
+              25
+            ],
+            "source": "Training equipment sheet / orientation S"
+          },
+          {
+            "id": "SW1",
+            "label": "Industrial switch with front plugs",
+            "rect_mm": [
+              148,
+              134,
+              100,
+              108
+            ],
+            "clear_lbrt_mm": [
+              8,
+              10,
+              10,
+              12
+            ],
+            "stack_mm": [
+              17,
+              83,
+              28
+            ],
+            "source": "Training equipment sheet / orientation A"
+          },
+          {
+            "id": "TB1",
+            "label": "Field termination group",
+            "rect_mm": [
+              282,
+              150,
+              60,
+              55
+            ],
+            "clear_lbrt_mm": [
+              6,
+              10,
+              10,
+              8
+            ],
+            "stack_mm": [
+              17,
+              30,
+              14
+            ],
+            "source": "Training equipment sheet / terminal footprint"
+          }
+        ]
+      },
+      "plates": [
+        {
+          "id": "Bottom",
+          "pattern": "PLATE-W",
+          "entries": [
+            {
+              "id": "EN-01",
+              "slot": "F-A",
+              "use": "cabled",
+              "service": "Fibre",
+              "route": "West ring",
+              "kit": "FO-pending",
+              "source": "Training schedule A"
+            },
+            {
+              "id": "EN-02",
+              "slot": "F-B",
+              "use": "cabled",
+              "service": "Fibre",
+              "route": "East ring",
+              "kit": "FO-pending",
+              "source": "Training schedule A"
+            },
+            {
+              "id": "EN-03",
+              "slot": "H1",
+              "use": "cabled",
+              "service": "Hybrid",
+              "route": "Sensor 1",
+              "kit": "Signal-kit",
+              "source": "Training schedule A",
+              "od_mm": [
+                6.8,
+                7.2
+              ],
+              "cut_ref": "Trial detail A"
+            },
+            {
+              "id": "EN-04",
+              "slot": "H2",
+              "use": "cabled",
+              "service": "Hybrid",
+              "route": "Sensor 2",
+              "kit": "Signal-kit",
+              "source": "Training schedule A",
+              "od_mm": [
+                6.8,
+                7.2
+              ],
+              "cut_ref": "Trial detail A"
+            },
+            {
+              "id": "EN-05",
+              "slot": "H3",
+              "use": "cabled",
+              "service": "Hybrid",
+              "route": "Sensor 3",
+              "kit": "Signal-kit",
+              "source": "Training schedule A",
+              "od_mm": [
+                6.8,
+                7.2
+              ],
+              "cut_ref": "Trial detail A"
+            },
+            {
+              "id": "EN-06",
+              "slot": "H4",
+              "use": "cabled",
+              "service": "Hybrid",
+              "route": "Sensor 4",
+              "kit": "Signal-kit",
+              "source": "Training schedule A",
+              "od_mm": [
+                6.8,
+                7.2
+              ],
+              "cut_ref": "Trial detail A"
+            },
+            {
+              "id": "EN-07",
+              "slot": "H5",
+              "use": "cabled",
+              "service": "Hybrid",
+              "route": "Sensor 5",
+              "kit": "Signal-kit",
+              "source": "Training schedule A",
+              "od_mm": [
+                6.8,
+                7.2
+              ],
+              "cut_ref": "Trial detail A"
+            },
+            {
+              "id": "EN-08",
+              "slot": "V1",
+              "use": "cabled",
+              "service": "PoE",
+              "route": "Camera 1",
+              "kit": "Signal-kit",
+              "source": "Training schedule A",
+              "od_mm": [
+                7.1,
+                7.6
+              ],
+              "cut_ref": "Trial detail A"
+            },
+            {
+              "id": "EN-09",
+              "slot": "S1",
+              "use": "cabled",
+              "service": "Strain lead",
+              "route": "Gauge 1",
+              "kit": "Signal-kit",
+              "source": "Training schedule A",
+              "od_mm": [
+                5.5,
+                6.0
+              ],
+              "cut_ref": "Trial detail A"
+            },
+            {
+              "id": "EN-10",
+              "slot": "S2",
+              "use": "cabled",
+              "service": "Strain lead",
+              "route": "Gauge 2",
+              "kit": "Signal-kit",
+              "source": "Training schedule A",
+              "od_mm": [
+                5.5,
+                6.0
+              ],
+              "cut_ref": "Trial detail A"
+            },
+            {
+              "id": "EN-11",
+              "slot": "S3",
+              "use": "cabled",
+              "service": "Strain lead",
+              "route": "Gauge 3",
+              "kit": "Signal-kit",
+              "source": "Training schedule A",
+              "od_mm": [
+                5.5,
+                6.0
+              ],
+              "cut_ref": "Trial detail A"
+            },
+            {
+              "id": "EN-12",
+              "slot": "S4",
+              "use": "cabled",
+              "service": "Strain lead",
+              "route": "Gauge 4",
+              "kit": "Signal-kit",
+              "source": "Training schedule A",
+              "od_mm": [
+                5.5,
+                6.0
+              ],
+              "cut_ref": "Trial detail A"
+            },
+            {
+              "id": "EN-13",
+              "slot": "V2",
+              "use": "cabled",
+              "service": "PoE",
+              "route": "Camera 2",
+              "kit": "Signal-kit",
+              "source": "Training schedule A",
+              "od_mm": [
+                7.1,
+                7.6
+              ],
+              "cut_ref": "Trial detail A"
+            },
+            {
+              "id": "EN-14",
+              "slot": "H6",
+              "use": "cabled",
+              "service": "Hybrid",
+              "route": "Sensor 6",
+              "kit": "Signal-kit",
+              "source": "Training schedule A",
+              "od_mm": [
+                6.8,
+                7.2
+              ],
+              "cut_ref": "Trial detail A"
+            },
+            {
+              "id": "EN-15",
+              "slot": "LAN",
+              "use": "reserved",
+              "service": "Standby LAN",
+              "route": "Backup copper",
+              "kit": "LAN-sealed-kit",
+              "source": "Training schedule A",
+              "cut_ref": "Trial detail A"
+            },
+            {
+              "id": "EN-16",
+              "slot": "AC",
+              "use": "cabled",
+              "service": "Supply",
+              "route": "Supply P1",
+              "kit": "Supply-kit",
+              "source": "Training schedule A",
+              "od_mm": [
+                10.1,
+                10.8
+              ],
+              "cut_ref": "Trial detail A"
+            }
+          ]
+        }
+      ],
+      "record_ref": "Training W01 / Equipment and wiring schedule A",
+      "workshop_notes": [
+        "One cable jacket serves each combined power/data instrument. Keep one dedicated standby LAN position sealed until commissioned."
+      ],
+      "wiring": [
+        "Incoming AC lands at the supply protection terminals. Follow the equipment schedule for protective earth and bonding.",
+        "Split the hybrid jacket inside the box to the designated fused DC and RS-485 terminals. The switch feeds the cameras through their PoE drops."
+      ],
+      "source": "Training arrangement A / measured usable depth",
+      "fit_trials": [
+        {
+          "name": "Shallow shell trial",
+          "shell_hwd_mm": [
+            360,
+            460,
+            162
+          ],
+          "panel": {
+            "size_mm": [
+              395,
+              295
+            ],
+            "offset_mm": [
+              32,
+              32
+            ],
+            "clear_depth_mm": 119,
+            "keepouts": [
+              {
+                "id": "Left duct",
+                "rect_mm": [
+                  0,
+                  0,
+                  22,
+                  295
+                ]
+              },
+              {
+                "id": "Lower duct",
+                "rect_mm": [
+                  22,
+                  0,
+                  373,
+                  22
+                ]
+              },
+              {
+                "id": "Door latch",
+                "rect_mm": [
+                  367,
+                  200,
+                  28,
+                  90
+                ]
+              }
+            ],
+            "rails": [
+              {
+                "id": "DIN-1",
+                "rect_mm": [
+                  35,
+                  169,
+                  322,
+                  35
+                ]
+              }
+            ],
+            "parts": [
+              {
+                "id": "PS1",
+                "label": "Supply module",
+                "rect_mm": [
+                  44,
+                  154,
+                  66,
+                  85
+                ],
+                "clear_lbrt_mm": [
+                  7,
+                  9,
+                  8,
+                  10
+                ],
+                "stack_mm": [
+                  14,
+                  72,
+                  25
+                ],
+                "source": "Training equipment sheet / orientation S"
+              },
+              {
+                "id": "SW1",
+                "label": "Industrial switch with front plugs",
+                "rect_mm": [
+                  148,
+                  134,
+                  100,
+                  108
+                ],
+                "clear_lbrt_mm": [
+                  8,
+                  10,
+                  10,
+                  12
+                ],
+                "stack_mm": [
+                  17,
+                  83,
+                  28
+                ],
+                "source": "Training equipment sheet / orientation A"
+              }
+            ]
+          },
+          "unplaced": [
+            "TB1"
+          ],
+          "source": "Training trial B / example only",
+          "fit_note": "The terminal group still needs a location and the switch plug extends past the available depth."
+        }
+      ]
+    },
+    {
+      "id": "South/FB-01",
+      "shell_hwd_mm": [
+        360,
+        460,
+        195
+      ],
+      "plates": [
+        {
+          "id": "Bottom",
+          "pattern": "PLATE-W",
+          "entries": [
+            {
+              "id": "E01",
+              "slot": "H1",
+              "use": "cabled",
+              "service": "Hybrid instrument",
+              "route": "HS2 / combined supply and data",
+              "kit_options": [
+                "Signal-kit",
+                "Signal-large"
+              ],
+              "od_mm": [
+                10.2,
+                10.6
+              ],
+              "source": "Training cable list H2"
+            },
+            {
+              "id": "E02",
+              "slot": "AC",
+              "use": "cabled",
+              "service": "Incoming AC",
+              "route": "P2 / incoming supply",
+              "kit": "Supply-kit",
+              "od_mm": [
+                10.1,
+                10.8
+              ],
+              "cut_ref": "Example detail C3",
+              "source": "Training cable list P2"
+            }
+          ]
+        }
+      ],
+      "record_ref": "Training W01 / Wiring schedule B",
+      "wiring": [
+        "Terminate the combined cable at the local power and data terminals. Confirm the installed cable OD before ordering its gland."
+      ]
+    }
+  ],
+  "order": {
+    "spare_fraction": 0.1,
+    "stock": {
+      "Signal-kit": 1,
+      "LAN-sealed-kit": 0,
+      "Supply-kit": 0
+    }
+  },
+  "workshop": {
+    "language": "en",
+    "service_classes": {
+      "Fibre": "signal",
+      "Hybrid": "signal",
+      "PoE": "signal",
+      "Strain lead": "signal",
+      "Standby LAN": "signal",
+      "Supply": "ac",
+      "Hybrid instrument": "signal",
+      "Incoming AC": "ac"
+    },
+    "first_off": [
+      "Use the instrument box as the first article. Check the cable landing space with all connectors fitted and the door closed.",
+      "Record the selected fibre gland before opening either fibre position."
+    ]
+  }
+}
