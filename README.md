@@ -30,7 +30,15 @@ These drawings show where the equipment fits and how large each cable hole shoul
 
 [![Sample equipment backplate and bottom plate drawings. The switch has 14 mm of space to the closed door. The plate shows six entries and one position to leave solid.](docs/layout-overview.png)](skills/enclosure-gland-layout/references/example-drawings.pdf)
 
-[Open the full sample PDF](skills/enclosure-gland-layout/references/example-drawings.pdf) · [Zoom in on the plate and its cable list](docs/gland-plate-preview.png)
+[Open the basic layout PDF](skills/enclosure-gland-layout/references/example-drawings.pdf) · [Zoom in on the plate and its cable list](docs/gland-plate-preview.png)
+
+### For the workshop
+
+Ask for a **workshop pack** when the crew needs to build several boxes. The example shows all 16 holes and their cable list on one full-size A3 sheet. It also compares two box sizes and shows what to check on the first plate before drilling the rest.
+
+[![Workshop example with 16 labelled openings and the matching cable list on the same A3 sheet](docs/workshop-plate.png)](skills/enclosure-gland-layout/references/workshop-drawings.pdf)
+
+[Open the workshop PDF](skills/enclosure-gland-layout/references/workshop-drawings.pdf) · [Use the example inputs](skills/enclosure-gland-layout/assets/workshop-example.json)
 
 <details>
 <summary>Other install options and editable files</summary>

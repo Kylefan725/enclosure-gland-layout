@@ -107,6 +107,7 @@ class View:
     clear_depth: object = None
     pattern: str = ""
     edge_label: str = ""
+    plate_notes: list = field(default_factory=list)
     keepouts: list = field(default_factory=list)
     rails: list = field(default_factory=list)
     items: list = field(default_factory=list)
@@ -331,6 +332,10 @@ def plate_view(box, plate, patterns, kits, entry_ids):
     face = p.get("face") or ""
     view = View(box["id"], plate["id"], "plate", size, face)
     view.pattern = pattern
+    notes = plate.get("workshop_notes", [])
+    if not isinstance(notes, list) or any(not isinstance(note, str) for note in notes):
+        raise ValueError(f"{view.box}/{view.name}: workshop_notes must be a list of strings")
+    view.plate_notes = notes
     view.edge_label = p.get("bottom_edge_label", "")
     thickness = measure(p.get("thickness_mm"), "plate thickness")
     edge = measure(p.get("edge_gap_mm"), "edge allowance", allow_zero=True)

@@ -213,7 +213,7 @@ def register_data(view, kits):
             [.09,.17,.18,.14,.10,.09,.23],data)
 
 
-def pdf_file(directory, job, views, kits, scenes_by_view, font_path=None):
+def pdf_file(directory, job, views, kits, scenes_by_view, font_path=None, *, workshop=False):
     from reportlab.lib.colors import HexColor
     from reportlab.lib.units import mm
     from reportlab.pdfbase import pdfmetrics
@@ -236,6 +236,23 @@ def pdf_file(directory, job, views, kits, scenes_by_view, font_path=None):
             for value in obj:
                 gather(value)
     gather(job)
+    bilingual = False
+    fallback_key = "入線板定位圖：實線為已選孔徑，虛線為擬用孔徑，問號為待確認。按圖示比例核對兩向校尺。"
+    fallback_heads = ["Slot 位","ID 編號","Service 用途","Route 線路","Use 狀態","X","Y","OD 外徑","Kit 配件","Bore / ref 孔徑依據"]
+    if workshop:
+        from workshop_fit import BILINGUAL_LABELS, render_fit
+        from workshop_front import BILINGUAL_TEXT as front_labels, render_front
+        from workshop_plate import BILINGUAL_TEXT as plate_labels, render_plate
+        options = job.get("workshop", {})
+        if not isinstance(options, dict):
+            raise ValueError("workshop must be an object")
+        language = options.get("language", "en")
+        if language not in ("en", "en-zh-HK"):
+            raise ValueError("workshop.language must be en or en-zh-HK")
+        bilingual = language == "en-zh-HK"
+        if bilingual:
+            gather(front_labels + plate_labels + "".join(BILINGUAL_LABELS.values()) + fallback_key +
+                   "".join(fallback_heads) + "入線明細")
     if font_path:
         font = "JobFont"
         face = TTFont(font, str(font_path))
@@ -251,7 +268,12 @@ def pdf_file(directory, job, views, kits, scenes_by_view, font_path=None):
 
     doc = canvas.Canvas(str(directory / "layout.pdf"), pagesize=(width*mm, height*mm))
     doc.setTitle(f"{job['project']} / {job['revision']} / Enclosure and gland layout")
-    page = 0
+    sheet_id = ""
+    if workshop:
+        sheets = {(v.box, v.name): f"W{i:02}" for i, v in enumerate(views, 1)}
+        boxes = {box["id"]: box for box in job["boxes"]}
+        render_front(doc, job, views, kits, font=font, sheets=sheets, bilingual=bilingual)
+        compared = set()
 
     def label(x, y, content, pt=9, colour="#1C3442", right=False, align="left"):
         doc.setFillColor(HexColor(colour))
@@ -291,14 +313,13 @@ def pdf_file(directory, job, views, kits, scenes_by_view, font_path=None):
         return lines or [""]
 
     def header(view, title, notes):
-        nonlocal page
-        page += 1
         heading = f"{job['project']}  /  {job['revision']}"
         y = height-10
         for part in wrap(heading, width-68, 9):
             label(12, y, part, 9, "#37646A")
             y -= 4
-        label(width-12, height-10, f"COORDINATION  /  {page:02}", 9, right=True)
+        sheet_label = f"{sheet_id}  /  " if sheet_id else ""
+        label(width-12, height-10, f"COORDINATION  /  {sheet_label}{doc.getPageNumber():02}", 9, right=True)
         line(12, y+2, width-12, y+2, "#708A91")
         y -= 6
         for part in wrap(f"{view.box}   /   {title}", width-24, 16):
@@ -359,10 +380,25 @@ def pdf_file(directory, job, views, kits, scenes_by_view, font_path=None):
 
     for view, scenes in zip(views, scenes_by_view):
         reg = register_data(view, kits)
+        if bilingual and view.kind == "plate":
+            reg = (reg[0] + " / 入線明細", fallback_heads, reg[2], reg[3])
         printed_register = False
+        compact_plate = False
+        if workshop:
+            sheet_id = sheets[view.box, view.name]
+            doc.bookmarkPage(sheet_id)
+            doc.addOutlineEntry(f"{sheet_id}  {view.box} / {view.name}", sheet_id, 0)
         for index, scene in enumerate(scenes):
+            if workshop and view.kind == "plate" and render_plate(
+                    doc, job, view, scene, font=font, sheet=sheet_id, bilingual=bilingual):
+                printed_register = True
+                compact_plate = True
+                continue
             face = view_direction(scene)
-            top = header(view, scene.title, [scene.info, face, "Drawing status: "+view.status+"   /   units mm"])
+            notes = [scene.info, face, "Drawing status: "+view.status+"   /   units mm"]
+            if bilingual and view.kind == "plate":
+                notes.append(fallback_key)
+            top = header(view, scene.title, notes)
             x0, y0, x1, y1 = scene.bounds
             bottom, left = 32, 20
             aw, ah = width-44, top-bottom-9
@@ -419,11 +455,23 @@ def pdf_file(directory, job, views, kits, scenes_by_view, font_path=None):
             doc.showPage()
         if not printed_register:
             table(view, *reg)
+        if workshop and view.kind == "plate" and not compact_plate and view.plate_notes:
+            note_title = "Plate notes / 底板備註" if bilingual else "Plate notes"
+            table(view, note_title, [note_title], [1], [[note] for note in view.plate_notes])
         grouped = defaultdict(list)
         for c in view.checks:
             grouped[(c["status"],c["detail"])].append(c["item"])
         table(view,f"{view.name} | Items to resolve",["Status","Item / entry","Check"],
               [.12,.30,.58],[[status,", ".join(items),detail] for (status,detail),items in grouped.items()])
+        if workshop and view.kind != "master" and view.box not in compared:
+            compared.add(view.box)
+            box = boxes[view.box]
+            if box.get("fit_trials"):
+                key = sheet_id + "-FIT"
+                doc.bookmarkPage(key)
+                doc.addOutlineEntry(f"{key}  {view.box} / Fit comparison", key, 0)
+                render_fit(doc, job, box, view if view.kind == "panel" else None,
+                           font=font, sheet=(width, height), bilingual=bilingual)
     doc.save()
 
 
